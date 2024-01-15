@@ -1,6 +1,6 @@
-# libbiguint Wiki Home
+Welcome to libbiguint Wiki pages!
 
-Some links:
+Here we store documents that are important / iterresting, but do not fit into the general README.md.
+These documents can be either general concepts, performance analysis or tutorials.
 
- * [Naming convention](Naming)
- * [Performance analysis](Performance)
+See the full table of contents at the right.
