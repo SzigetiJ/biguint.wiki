@@ -108,3 +108,25 @@ where the variant is not shown in the function name suffix:
  That is because `biguintNNN_export` is the pair of this function,
  and we decided that showing the relationship in the naming is more important
  than conforming to naming conventions.
+
+### Internals (for developers)
+
+For internal functions there are some another naming and prototyping conventions.
+
+First, all the internal functions are `static` or event `static inline` functions.
+
+Next, they do not have the `bigxxx_` prefix in their name referring to the BigXXX type they operate on,
+but always have an `_` suffix / ending.
+
+There is a group of internal functions:
+some functions are operating only on a _range_ of the BigUIntNNN _bits_ or _UInt cells_.
+These range limited functions are named similarly to variants:
+
+ * `_brng` - operating on bit range `[lsb, msb)`;
+ * `_crng` - operating on cell range `[clo, chi)`.
+
+This means that, compared to the original function, these range limited functions always have two additional parameters,
+defining the lower (inclusive) and the upper (exclusive) bound of the range.
+
+Note, interface functions that already are variants can have range limited internal variants, see `shr_tiny_crng_`.
+ 
