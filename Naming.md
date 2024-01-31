@@ -51,7 +51,7 @@ As a rule of thumb, whenever possible,
 _BigXXX_ parameters are passed as constant references (e.g., `const BigUInt128 *a`) to functions
 There are two exceptions:
 
- 1. The function is an _assignment_ or _replacement_ variant.
+ 1. The function is an _assignment_ or _replacement_ / _safe_ variant.
  In this case the parameter is passed as reference (e.g., `BigDecimal128 *a`).
 
  1. The function is _pass-by-value_ variant.
@@ -78,6 +78,11 @@ There are some general suffices which are used frequently.
  So based on `BigUInt128 biguint128_add(const BigUInt128 *a, const BigUInt128 *b);`
  the function `BigUInt128 *biguint128_add_replace(BigUInt128 *dest, const BigUInt128 *a, const BigUInt128 *b)`
  is created.
+
+ * `_safe` variants are similar to `_replace` variants: their first parameter is _(write only) reference_,
+ and the outcome of the original functions is written here.
+ However, `_safe` variants, instead of returning a reference or a value, indicate in their return value
+ whether the result is valid / reliable, or not.
 
  * `v` denotes functions with BigXXX parameters passed by value.
 
